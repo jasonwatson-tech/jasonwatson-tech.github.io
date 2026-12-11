@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample SOP: Set up multi-factor authentication in Microsoft 365 | Jason Watson</title><meta name="description" content="Step-by-step MFA setup for new staff, split into IT and employee parts.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Jason Watson <span>Technical writer</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a><a href="../index.html#services">Services</a><a class="nav-cta" href="../index.html#contact">Hire me</a></nav></div></header>
+<main class="wrap doc"><p class="back"><a href="../index.html#portfolio">← Back to portfolio</a> · <a href="sop-microsoft-365-mfa.pdf">Download PDF</a></p><article><h1
+id="sample-sop-set-up-multi-factor-authentication-in-microsoft-365">Sample
+SOP: Set up multi-factor authentication in Microsoft 365</h1>
+<p><em>Portfolio sample written for a fictional company, Northwind
+Dental Group. Not a real client document.</em></p>
+<p>Every new employee sets up multi-factor authentication (MFA) on their
+first day, before they open email or files. Setup takes about 10
+minutes.</p>
+<h2 id="purpose-and-scope">Purpose and scope</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purpose</td>
+<td>Protect company accounts by requiring a second check, an app
+approval, at sign-in</td>
+</tr>
+<tr class="even">
+<td>Applies to</td>
+<td>All new employees and contractors with a Microsoft 365 account</td>
+</tr>
+<tr class="odd">
+<td>Owner</td>
+<td>IT administrator</td>
+</tr>
+<tr class="even">
+<td>Who does what</td>
+<td>The IT admin prepares the account (Part A). The employee registers
+their phone (Part B).</td>
+</tr>
+<tr class="odd">
+<td>Time needed</td>
+<td>Part A: 5 minutes. Part B: 10 minutes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-you-start">Before you start</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />The employee's Microsoft 365 account
+exists and has a license</label></li>
+<li><label><input type="checkbox" />The employee has a smartphone
+(iPhone or Android) with them</label></li>
+<li><label><input type="checkbox" />The employee has their temporary
+password from IT</label></li>
+<li><label><input type="checkbox" />A computer with a web browser is
+available</label></li>
+</ul>
+<h2 id="part-a-it-admin-prepares-the-account">Part A: IT admin prepares
+the account</h2>
+<ol type="1">
+<li>Sign in to the Microsoft Entra admin center with an administrator
+account.</li>
+<li>Confirm that MFA is required for all users, through either Security
+defaults or a Conditional Access policy. If neither is on, stop and
+follow the company's MFA policy setup SOP first.</li>
+<li>Open the new user's account and check that <strong>Authentication
+methods</strong> shows no old methods registered. Remove any left over
+from a previous user of the account.</li>
+<li>Give the employee their username and temporary password in person or
+by phone, never by email.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> Microsoft renames admin menus from time to
+time. If a menu name above doesn't match, search the admin center for
+"authentication methods".</p>
+</blockquote>
+<h2 id="part-b-employee-registers-the-microsoft-authenticator-app">Part
+B: Employee registers the Microsoft Authenticator app</h2>
+<p>Keep your phone and computer side by side. You'll switch between
+them.</p>
+<ol type="1">
+<li><strong>On your computer</strong>, go to office.com and sign in with
+your work email and temporary password. Set a new password when
+asked.</li>
+<li>When you see <strong>More information required</strong>, select
+<strong>Next</strong>.</li>
+<li>On the <strong>Keep your account secure</strong> screen, select
+<strong>Download now</strong>. <strong>On your phone</strong>, install
+<strong>Microsoft Authenticator</strong> from the App Store or Google
+Play. Then select <strong>Next</strong> on your computer.</li>
+<li><strong>On your phone</strong>, open Authenticator and allow
+notifications. Tap <strong>+</strong> or <strong>Add account</strong>,
+then choose <strong>Work or school account</strong>, then <strong>Scan
+QR code</strong>.</li>
+<li><strong>On your computer</strong>, select <strong>Next</strong>
+until you see a QR code. Point your phone's camera at it.
+<ul>
+<li>Won't scan? Select <strong>Can't scan the QR image</strong> and type
+the code and URL shown into the app.</li>
+</ul></li>
+<li><strong>On your computer</strong>, select <strong>Next</strong>.
+Your phone will show a sign-in request. Type the number shown on your
+computer into your phone and tap <strong>Yes</strong>.</li>
+<li>If asked to add a phone number as a backup, choose <strong>Text me a
+code</strong>, enter your mobile number, and type in the code you
+receive.</li>
+<li>Select <strong>Done</strong>. You'll be taken to your mailbox.</li>
+</ol>
+<blockquote>
+<p><strong>Check:</strong> Sign out, then sign in again. You should be
+asked to approve the sign-in on your phone. If you are, setup is
+complete.</p>
+</blockquote>
+<p>To review or change your methods later, go to
+mysignins.microsoft.com/security-info.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No "More information required" screen appears</td>
+<td>MFA isn't required for this account yet. Ask IT to complete Part
+A.</td>
+</tr>
+<tr class="even">
+<td>QR code won't scan</td>
+<td>Select <strong>Can't scan the QR image</strong> and enter the code
+manually, or increase screen brightness.</td>
+</tr>
+<tr class="odd">
+<td>No sign-in request arrives on the phone</td>
+<td>Check that notifications are allowed for Authenticator and the phone
+has internet. Select <strong>Resend</strong> on the computer.</td>
+</tr>
+<tr class="even">
+<td>Employee got a new phone</td>
+<td>IT removes the old method in the admin center, and the employee
+repeats Part B.</td>
+</tr>
+<tr class="odd">
+<td>Approval request the employee didn't start</td>
+<td>Tap <strong>No, it's not me</strong> and tell IT right away. Someone
+may know the password.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="document-control">Document control</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>December 2026</td>
+<td>[Your name]</td>
+<td>First version</td>
+</tr>
+</tbody>
+</table>
+<p>Review this SOP every 12 months, or whenever Microsoft changes the
+sign-in screens.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a
+href="https://support.microsoft.com/accounts-billing/work-school/set-up-security-info-from-a-sign-in-page">Microsoft:
+Set up security info from a sign-in page</a></li>
+<li><a
+href="https://support.microsoft.com/office/set-up-your-microsoft-365-sign-in-for-multi-factor-authentication-ace1d096-61e5-449b-a875-58eb3d74de14">Microsoft:
+Set up multifactor authentication for your Microsoft 365
+account</a></li>
+</ul>
+</article></main>
+<footer class="site"><div class="wrap foot"><span>© 2026 Jason Watson · Technical writer and former CIO</span><span>Portfolio samples use fictional companies, people and details.</span></div></footer>
+</body></html>

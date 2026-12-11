@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample runbook: Enroll iOS and Windows devices in Microsoft Intune | Jason Watson</title><meta name="description" content="Moving iPhones, iPads and Windows laptops into Microsoft Intune after an acquisition.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Jason Watson <span>Technical writer</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a><a href="../index.html#services">Services</a><a class="nav-cta" href="../index.html#contact">Hire me</a></nav></div></header>
+<main class="wrap doc"><p class="back"><a href="../index.html#portfolio">← Back to portfolio</a> · <a href="runbook-intune-enrollment.pdf">Download PDF</a></p><article><h1
+id="sample-runbook-enroll-ios-and-windows-devices-in-microsoft-intune">Sample
+runbook: Enroll iOS and Windows devices in Microsoft Intune</h1>
+<p><em>Portfolio sample. Company names, people, group names, links and
+dates are fictional.</em></p>
+<h2 id="summary">Summary</h2>
+<p>This runbook moves Brightline Electric's iPhones, iPads and Windows
+laptops into Summit Field Services Group's Microsoft Intune, and pushes
+company apps to them automatically. It's written for the IT team.</p>
+<p>Enrollment tokens and security groups are already configured in
+Summit's Microsoft tenant. Add apps first (Section 1), then enroll
+devices (Sections 2 and 3). End-user setup guides are published at
+brightline-electric.example/setup.</p>
+<h2 id="security-groups-reference">Security groups reference</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sg-BLE-WebEnrollment</td>
+<td>Assigned</td>
+<td>Users allowed to enroll iOS devices through web enrollment. Add
+members by hand.</td>
+</tr>
+<tr class="even">
+<td>sg-BLE-WebEnrollment-dynamic</td>
+<td>Dynamic</td>
+<td>Same purpose, filled automatically with every user on Brightline's
+email domains.</td>
+</tr>
+<tr class="odd">
+<td>sg-BLE-ABM-Apps</td>
+<td>Dynamic</td>
+<td>Every device enrolled through the "Brightline ABM Enrollment"
+profile. Assign apps here for Apple Business Manager devices.</td>
+</tr>
+<tr class="even">
+<td>sg-BLE-Web-Apps</td>
+<td>Dynamic</td>
+<td>Every user on Brightline's email domains. Assign apps here for
+web-enrolled devices.</td>
+</tr>
+<tr class="odd">
+<td>sg-BLE-Web-Apps-Test</td>
+<td>Assigned</td>
+<td>Test group for trying new apps on web-enrolled devices before wider
+release.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-1-add-ios-apps-to-intune">Section 1: Add iOS apps to
+Intune</h2>
+<p>Brightline's iOS apps are licensed through Apple Business Manager
+(ABM) and its Volume Purchase Program (VPP), then pushed to devices by
+Intune.</p>
+<p><strong>Prerequisites</strong></p>
+<ul>
+<li>Access to Brightline's Apple Business Manager account. Credentials
+are in the IT password vault.</li>
+<li>Brightline's VPP token, named "Brightline VPP", connected in Intune.
+<strong>It expires every year.</strong> Check the expiry date in Intune
+and set a renewal reminder 30 days ahead.</li>
+</ul>
+<h3 id="step-1-get-licenses-in-apple-business-manager">Step 1: Get
+licenses in Apple Business Manager</h3>
+<ol type="1">
+<li>Sign in at business.apple.com. The MFA code goes to the IT
+administrator's phone.</li>
+<li>Select <strong>Apps and Books</strong> and search for the app (for
+example, Google Maps).</li>
+<li>Get licenses in one of two ways:
+<ul>
+<li><strong>Buy licenses:</strong> under <strong>Assign To</strong>,
+choose the location "Brightline", enter a quantity and select
+<strong>Get</strong>.</li>
+<li><strong>Transfer licenses</strong> the company already owns: select
+<strong>Transfer</strong>, choose the location "Brightline", enter the
+quantity and select <strong>Transfer</strong>.</li>
+</ul></li>
+</ol>
+<blockquote>
+<p>Always assign licenses to the "Brightline" location, not to the
+former parent company's location, or Intune won't see them.</p>
+</blockquote>
+<h3 id="step-2-sync-intune-with-apple-business-manager">Step 2: Sync
+Intune with Apple Business Manager</h3>
+<p>Intune doesn't pick up new licenses straight away. Check the last
+sync, and sync by hand if needed. A manual sync can run once every 15
+minutes.</p>
+<ol type="1">
+<li>In Intune, go to <strong>Tenant administration</strong>, then
+<strong>Connectors and tokens</strong>, then <strong>Apple VPP
+tokens</strong>.</li>
+<li>Find "Brightline VPP". If <strong>Last sync time</strong> is earlier
+than when you added the app, select the <strong>…</strong> menu, then
+<strong>Sync</strong>.</li>
+<li>Go to <strong>Apps</strong>, then <strong>iOS/iPadOS</strong> and
+search for the app. Its type should read <strong>iOS Volume Purchase
+Program app</strong>.</li>
+</ol>
+<h3 id="step-3-assign-the-app-to-devices">Step 3: Assign the app to
+devices</h3>
+<ol type="1">
+<li>Open the app, select <strong>Properties</strong>, then
+<strong>Edit</strong> next to <strong>Assignments</strong>.</li>
+<li>Choose the assignment type:
+<ul>
+<li><strong>Required</strong> installs the app on every device in the
+group automatically.</li>
+<li><strong>Available</strong> lets users install it themselves from
+Company Portal.</li>
+</ul></li>
+<li>Select <strong>Add group</strong> and pick the group for how the
+devices were enrolled:
+<ul>
+<li>Apple Business Manager devices:
+<strong>sg-BLE-ABM-Apps</strong></li>
+<li>Web-enrolled devices: <strong>sg-BLE-Web-Apps</strong> (try new apps
+on <strong>sg-BLE-Web-Apps-Test</strong> first)</li>
+</ul></li>
+<li>Select <strong>Review + save</strong>. Devices install the app the
+next time they check in, with no action from the user.</li>
+</ol>
+<h2 id="section-2-enroll-iphones-and-ipads">Section 2: Enroll iPhones
+and iPads</h2>
+<p>There are two ways in. Use <strong>web enrollment</strong> for
+devices already in use, because it avoids a factory reset. Use
+<strong>Apple Business Manager enrollment</strong> for all new
+devices.</p>
+<h3 id="option-a-web-enrollment-existing-devices">Option A: Web
+enrollment (existing devices)</h3>
+<p><strong>Requirements:</strong> the user has a licensed Microsoft 365
+account in Summit's tenant and is in
+<strong>sg-BLE-WebEnrollment</strong> or
+<strong>sg-BLE-WebEnrollment-dynamic</strong>.</p>
+<p><strong>A1. Remove the old management profile (IT)</strong></p>
+<ol type="1">
+<li>In the old MDM console (ManageEngine), open <strong>Mobile Device
+Management</strong>, then <strong>Devices</strong>, and find the device
+by IMEI, name or serial number.</li>
+<li>Select <strong>Actions</strong>, then <strong>Deprovision
+(Wipe)</strong>.</li>
+<li>Choose <strong>Corporate Wipe</strong>, enter the reason "Migration"
+and select <strong>Deprovision (Wipe) Now</strong>.</li>
+<li>On the device, confirm that <strong>Settings</strong>, then
+<strong>General</strong>, then <strong>VPN &amp; Device
+Management</strong> lists no profiles.</li>
+</ol>
+<p><strong>A2. Enroll in Intune (user, with IT on the
+phone)</strong></p>
+<ol type="1">
+<li>Go to brightline-electric.example/setup, or scan the QR code in the
+end-user guide. It opens the Intune Company Portal web enrollment
+page.</li>
+<li>If you see an error asking you to switch to mobile view, tap
+<strong>aA</strong> in the address bar, then <strong>Request Mobile
+Website</strong>.</li>
+<li>Sign in with your work email and password, then tap <strong>Get
+Started</strong>.</li>
+<li>When asked whether to allow a configuration profile download, tap
+<strong>Allow</strong>.</li>
+<li>Go to <strong>Settings</strong>, then <strong>General</strong>, then
+<strong>VPN &amp; Device Management</strong>, tap <strong>Management
+Profile</strong>, then <strong>Trust</strong>.</li>
+<li>Return to the home screen. Company apps start installing within a
+few minutes.</li>
+<li>Open each app, sign in and complete MFA setup.</li>
+</ol>
+<p><strong>A3. Mark the device as company-owned (IT)</strong></p>
+<p>In Intune, find the device by serial number, open
+<strong>Properties</strong>, change <strong>Ownership</strong> from
+Personal to <strong>Corporate</strong> and select
+<strong>Save</strong>.</p>
+<h3 id="option-b-apple-business-manager-enrollment-new-devices">Option
+B: Apple Business Manager enrollment (new devices)</h3>
+<p>Devices bought through the company's mobile carrier accounts appear
+in Apple Business Manager automatically and enroll in Intune on first
+setup.</p>
+<ol type="1">
+<li><strong>In Apple Business Manager</strong>, find the device by
+serial number and check that its MDM server is <strong>Summit
+Intune</strong>. If it still shows the old MDM server, select
+<strong>Assign Device Management</strong> and choose <strong>Summit
+Intune</strong>.</li>
+<li><strong>In Intune</strong>, go to <strong>Devices</strong>, then
+<strong>iOS/iPadOS</strong>, then <strong>Enrollment</strong>, then
+<strong>Enrollment program tokens</strong>, then <strong>Summit
+Intune</strong>, then <strong>Devices</strong>.</li>
+<li>If the serial number isn't listed, select <strong>Sync</strong>,
+wait a few minutes and select <strong>Refresh</strong>.</li>
+<li>Check that the device shows the profile <strong>Brightline ABM
+Enrollment</strong>. It's the default, so it's normally assigned
+automatically. If it's missing, tick the device, select <strong>Assign
+profile</strong> and choose it.</li>
+<li>Turn on the device and follow the setup screens. Apps assigned to
+<strong>sg-BLE-ABM-Apps</strong> install with no action from the
+user.</li>
+</ol>
+<h2 id="section-3-enroll-windows-laptops">Section 3: Enroll Windows
+laptops</h2>
+<p>Each laptop leaves the former parent company's directory and joins
+Summit's Microsoft Entra ID. Windows Autopilot then configures it. Allow
+about 10 minutes after first sign-in.</p>
+<ol type="1">
+<li><strong>IT:</strong> Remove the laptop from the former parent
+company's Active Directory or Entra ID, then restart it.</li>
+<li><strong>IT:</strong> Go to <strong>Start</strong>, then
+<strong>Settings</strong>, then <strong>Accounts</strong>, then
+<strong>Access work or school</strong>. Select <strong>Connect</strong>,
+then <strong>Join this device to Microsoft Entra ID</strong>.</li>
+<li><strong>IT or user:</strong> Sign in with the user's Summit
+Microsoft 365 account.</li>
+<li><strong>User:</strong> After the restart, sign in with the same
+account. Autopilot applies settings and apps.</li>
+<li><strong>User, with IT:</strong> Sign in to Outlook, OneDrive, Adobe
+and other apps, and check that files and email appear.</li>
+</ol>
+<h2 id="document-control">Document control</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>[Date]</td>
+<td>[Your name]</td>
+<td>First version</td>
+</tr>
+</tbody>
+</table>
+</article></main>
+<footer class="site"><div class="wrap foot"><span>© 2026 Jason Watson · Technical writer and former CIO</span><span>Portfolio samples use fictional companies, people and details.</span></div></footer>
+</body></html>

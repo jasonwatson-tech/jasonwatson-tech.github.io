@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample playbook: Transfer domains between GoDaddy accounts | Jason Watson</title><meta name="description" content="Transferring domains between accounts with zero email or website downtime.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Jason Watson <span>Technical writer</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a><a href="../index.html#services">Services</a><a class="nav-cta" href="../index.html#contact">Hire me</a></nav></div></header>
+<main class="wrap doc"><p class="back"><a href="../index.html#portfolio">← Back to portfolio</a> · <a href="playbook-domain-transfer.pdf">Download PDF</a></p><article><h1
+id="sample-playbook-transfer-domains-between-godaddy-accounts">Sample
+playbook: Transfer domains between GoDaddy accounts</h1>
+<p><em>Portfolio sample. All company names, people, domains, account
+numbers, IP addresses and verification codes are fictional.</em></p>
+<h2 id="overview">Overview</h2>
+<p>After an acquisition, all three of the acquired company's domains
+move from its GoDaddy account into the parent company's GoDaddy account,
+with no loss of email or website service.</p>
+<p><strong>Terms used in this playbook</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain Transferor</td>
+<td>Brightline Electric LLC, the acquired company sending the
+domains</td>
+</tr>
+<tr class="even">
+<td>Domain Recipient</td>
+<td>Summit Field Services Group, the parent company receiving the
+domains</td>
+</tr>
+<tr class="odd">
+<td>Recipient's GoDaddy login</td>
+<td><a
+href="mailto:itadmin@summitfsg.example">itadmin@summitfsg.example</a></td>
+</tr>
+<tr class="even">
+<td>Recipient's GoDaddy customer number</td>
+<td>100200300</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain inventory</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Domain</th>
+<th>Purpose</th>
+<th>GoDaddy account</th>
+<th>Domain Protection on?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>brightline-electricllc.example</td>
+<td>Email</td>
+<td>400500600</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>brightline-electric.example</td>
+<td>Website</td>
+<td>700800900</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>brightlineelectric.example</td>
+<td>Unused</td>
+<td>400500600</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contacts</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IT Manager, Brightline Electric</td>
+<td>Sam Rivera</td>
+<td>555-0101</td>
+<td><a
+href="mailto:srivera@brightline-electricllc.example">srivera@brightline-electricllc.example</a></td>
+</tr>
+<tr class="even">
+<td>GoDaddy administrator, Summit</td>
+<td>Pat Morgan</td>
+<td>555-0102</td>
+<td><a
+href="mailto:pmorgan@summitfsg.example">pmorgan@summitfsg.example</a></td>
+</tr>
+<tr class="odd">
+<td>Marketing (website owner), Summit</td>
+<td>Lee Chen</td>
+<td>555-0103</td>
+<td><a
+href="mailto:lchen@summitfsg.example">lchen@summitfsg.example</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Credentials:</strong> Never put passwords in this document.
+Record where they're stored instead, for example "IT password vault,
+entry: GoDaddy – Brightline".</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Expected impact.</strong> A transfer between two GoDaddy
+accounts keeps the DNS records in place, so email and the website should
+keep working. Plan for a short disruption anyway, in case records need
+fixing after the move. Fixes take effect within the record's TTL (10 to
+60 minutes here).</p>
+<p><strong>Do not change domain privacy or contact details right before
+the transfer.</strong> Either change triggers extra identity checks and
+delays the transfer.</p>
+<p><strong>Turn off Domain Lock 24 hours before the transfer, and not
+earlier,</strong> so the domains stay protected for as long as
+possible.</p>
+<p><strong>Risks to watch</strong></p>
+<ul>
+<li>A domain in the inventory is missed</li>
+<li>A DNS record is lost or changed and not caught during
+verification</li>
+<li>Email (MX) records are not checked first</li>
+<li>TTL delays are not planned for</li>
+<li>The person doing the work lacks the right permissions in either
+GoDaddy account</li>
+<li>A 60-day transfer lock applies to a domain and is not checked in
+advance</li>
+</ul>
+<p><strong>Who this playbook is for.</strong> It assumes you:</p>
+<ol type="1">
+<li>Act on behalf of the Domain Transferor.</li>
+<li>Can sign in to the Domain Recipient's GoDaddy account, or are
+working with someone who can.</li>
+<li>Have delegate access to the Transferor's GoDaddy account, with
+transfer permission for every domain in the inventory. If you don't, ask
+the account owner to follow GoDaddy's guide: <a
+href="https://www.godaddy.com/help/invite-a-delegate-to-access-my-godaddy-account-12376">Invite
+a delegate to access my GoDaddy account</a>.</li>
+</ol>
+<h2 id="part-1-send-the-domains-transferors-side">Part 1: Send the
+domains (Transferor's side)</h2>
+<p>Repeat these steps for each domain in the inventory. GoDaddy
+reference: <a
+href="https://www.godaddy.com/help/transfer-my-domain-to-another-godaddy-account-822">Transfer
+my domain to another GoDaddy account</a>.</p>
+<ol type="1">
+<li>Sign in to GoDaddy at account.godaddy.com/products.</li>
+<li>Select <strong>Delegate Access</strong>, then under <strong>Accounts
+I Can Access</strong>, choose Brightline Electric's account.</li>
+<li>Open the domain. If you don't see it, select your name at the top
+right, then <strong>My Products</strong>.</li>
+<li>On the domain's page, scroll to <strong>Transfer</strong> and choose
+<strong>Transfer to Another GoDaddy Account</strong>.</li>
+<li>Fill in the form:
+<ul>
+<li>Recipient's email address: <a
+href="mailto:itadmin@summitfsg.example">itadmin@summitfsg.example</a></li>
+<li>Recipient's customer number: 100200300</li>
+<li>Copy the current domain contact information to the new account?
+<strong>Yes</strong></li>
+</ul></li>
+<li>If Domain Protection is on, GoDaddy emails a six-digit code to the
+account owner. If you can't reach that inbox, call the IT Manager listed
+under Contacts.</li>
+<li>Check progress on the GoDaddy <strong>Transfers</strong> page
+(dcc.godaddy.com/control/transfers). New transfers can take a few
+minutes to appear.</li>
+</ol>
+<blockquote>
+<p><strong>Deadline:</strong> The Recipient must accept within
+<strong>10 days</strong>, or the transfer request expires and you have
+to start again.</p>
+</blockquote>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"You don't have permission to transfer this domain"</td>
+<td>Ask the Transferor's account administrator to grant you domain
+transfer permission: <a
+href="https://www.godaddy.com/help/grant-delegate-access-to-domains-32180">Grant
+delegate access to domains</a>.</td>
+</tr>
+<tr class="even">
+<td>The Recipient never gets the transfer email</td>
+<td>Check the recipient email address for typos. If it's correct, the
+message may have been blocked by the Recipient's email filtering,
+because GoDaddy transfer emails can fail DKIM checks. Ask the
+Recipient's mail administrator to release or allow it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-2-accept-the-domains-recipients-side">Part 2: Accept the
+domains (Recipient's side)</h2>
+<p>GoDaddy reference: <a
+href="https://www.godaddy.com/help/accept-a-domain-account-transfer-1670">Accept
+a domain account transfer</a>.</p>
+<ol type="1">
+<li>Sign in to Summit Field Services Group's GoDaddy account.</li>
+<li>Go to the <strong>Transfers</strong> page
+(dcc.godaddy.com/control/transfers).</li>
+<li>Tick the box next to each incoming domain.</li>
+<li>Review each domain's contact details, update them to Summit's
+details if needed, and select <strong>Continue</strong>.</li>
+<li>Tick the box to accept the terms of service and the Change of
+Registrant Agreement.</li>
+<li>Select <strong>Begin Transfer</strong>.</li>
+<li><strong>Turn on Auto Renew for every domain.</strong> If a domain
+lapses, the company can lose it.</li>
+</ol>
+<h2 id="part-3-verify-the-dns-records">Part 3: Verify the DNS
+records</h2>
+<p>Records should come across unchanged, but check every one against the
+tables below, starting with the email domain's MX records. If a record
+is missing or wrong, re-create it.</p>
+<ol type="1">
+<li>In the Recipient's GoDaddy account, go to
+account.godaddy.com/products. Alternatively, select your name, then
+<strong>My Products</strong>, then <strong>Domains</strong>, and select
+<strong>Manage</strong> next to the domain.</li>
+<li>Select <strong>Domain</strong> in the left menu, then
+<strong>DNS</strong>.</li>
+<li>Compare each record with the table for that domain, in the order
+shown.</li>
+<li>To re-create a record, select <strong>Add New Record</strong> and
+copy each field from the table:
+<ul>
+<li><strong>Type:</strong> the Type column (for example, MX)</li>
+<li><strong>Name:</strong> the Name column</li>
+<li><strong>Priority:</strong> the Priority column (MX records
+only)</li>
+<li><strong>Value:</strong> the Value column</li>
+<li><strong>TTL:</strong> the TTL column, in seconds</li>
+</ul></li>
+</ol>
+<h3
+id="brightline-electricllcexample-email">brightline-electricllc.example
+(email)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Name</th>
+<th>Type</th>
+<th>Priority</th>
+<th>Value</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>@</td>
+<td>MX</td>
+<td>0</td>
+<td>mx1.mailfilter.example.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>@</td>
+<td>MX</td>
+<td>10</td>
+<td>mx2.mailfilter.example.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>@</td>
+<td>TXT</td>
+<td></td>
+<td>v=spf1 ip4:203.0.113.10 include:spf.protection.outlook.com -all</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>autodiscover</td>
+<td>CNAME</td>
+<td></td>
+<td>autodiscover.outlook.com.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>enterpriseenrollment</td>
+<td>CNAME</td>
+<td></td>
+<td>enterpriseenrollment.manage.microsoft.com.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>enterpriseregistration</td>
+<td>CNAME</td>
+<td></td>
+<td>enterpriseregistration.windows.net.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>@</td>
+<td>TXT</td>
+<td></td>
+<td>MS=ms00000000 (Microsoft 365 verification)</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>@</td>
+<td>TXT</td>
+<td></td>
+<td>sso-verification=EXAMPLE-TOKEN (single sign-on verification)</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>www</td>
+<td>CNAME</td>
+<td></td>
+<td>brightline-electricllc.example.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>@</td>
+<td>A</td>
+<td></td>
+<td>198.51.100.20</td>
+<td>600</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>@</td>
+<td>NS</td>
+<td></td>
+<td>ns01.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>@</td>
+<td>NS</td>
+<td></td>
+<td>ns02.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+</tbody>
+</table>
+<h3 id="brightline-electricexample-website">brightline-electric.example
+(website)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Name</th>
+<th>Type</th>
+<th>Value</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>@</td>
+<td>A</td>
+<td>198.51.100.30</td>
+<td>600</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>www</td>
+<td>CNAME</td>
+<td>brightline-electric.example.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>@</td>
+<td>NS</td>
+<td>ns03.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>@</td>
+<td>NS</td>
+<td>ns04.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>@</td>
+<td>TXT</td>
+<td>google-site-verification=EXAMPLE-TOKEN</td>
+<td>3600</td>
+</tr>
+</tbody>
+</table>
+<h3 id="brightlineelectricexample-unused">brightlineelectric.example
+(unused)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Name</th>
+<th>Type</th>
+<th>Value</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>www</td>
+<td>CNAME</td>
+<td>brightlineelectric.example.</td>
+<td>3600</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>@</td>
+<td>NS</td>
+<td>ns05.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>@</td>
+<td>NS</td>
+<td>ns06.domaincontrol.com.</td>
+<td>3600</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Done when:</strong> a test email to and from the email domain
+arrives normally, and the website loads at both the bare domain and
+www.</p>
+</blockquote>
+<h2 id="appendix-staff-notification-email">Appendix: Staff notification
+email</h2>
+<p>Send this to all staff at least 24 hours before the transfer.</p>
+<blockquote>
+<p><strong>Subject:</strong> Domain transfer on [day, date]: no action
+needed</p>
+<p>Hi team,</p>
+<p>On [day, date], we're moving our company domains to Summit Field
+Services Group's account as part of joining Summit.</p>
+<p><strong>What's a domain?</strong> It's the name you type to reach a
+website, like brightline-electric.example. Domains also route email to
+the right inboxes.</p>
+<p><strong>Will this affect me?</strong> It shouldn't. Our email domain,
+brightline-electricllc.example, is moving to a new account, but your
+mailbox and email service stay the same.</p>
+<p>If anything looks wrong with email or the website that day, contact
+IT:</p>
+<ul>
+<li>Sam Rivera: 555-0101</li>
+<li>IT help desk: 555-0110</li>
+</ul>
+<p>Thanks for your patience.</p>
+</blockquote>
+<h2 id="document-control">Document control</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>[Date]</td>
+<td>[Your name]</td>
+<td>First version</td>
+</tr>
+</tbody>
+</table>
+</article></main>
+<footer class="site"><div class="wrap foot"><span>© 2026 Jason Watson · Technical writer and former CIO</span><span>Portfolio samples use fictional companies, people and details.</span></div></footer>
+</body></html>
