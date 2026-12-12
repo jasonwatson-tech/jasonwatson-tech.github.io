@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample workflow: Help desk ticket routing and escalation | Jason Watson</title><meta name="description" content="Help desk workflow that routes tickets to departments, sets priority and SLA targets, and escalates by tier.">
+<link rel="stylesheet" href="../style.css"><style>@media print{body{font-size:11pt}h2,h3,p:has(+table){break-after:avoid}table,tr,img{break-inside:avoid}article img{width:78%!important;display:block;margin:0 auto}}</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Jason Watson <span>Technical writer</span></a>
+<nav><a href="../index.html#about">About</a><a href="../index.html#resume">Resume</a><a href="../index.html#portfolio">Portfolio</a><a href="../index.html#services">Services</a><a class="nav-cta" href="../index.html#contact">Hire me</a></nav></div></header>
+<main class="wrap doc"><p class="back"><a href="../index.html#portfolio">← Back to portfolio</a> · <a href="workflow-ticket-routing-escalation.pdf">Download PDF</a></p><article><h1 id="sample-workflow-help-desk-ticket-routing-and-escalation">Sample
+workflow: Help desk ticket routing and escalation</h1>
+<p><em>Portfolio sample. Lakeshore Community Health and every name, team
+and number in it are fictional.</em></p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Lakeshore Community Health runs six clinics with about 250 staff.
+Every request for help, from a forgotten password to a broken badge
+reader, goes into one help desk at help.lakeshore-health.example. This
+workflow sets how each ticket is sorted, sent to the right department,
+given a priority and a deadline, and escalated when it gets stuck, so
+nothing waits in the wrong queue or sits past its deadline.</p>
+<h2 id="2-the-flow-at-a-glance">2. The flow at a glance</h2>
+<p><img src="../assets/ticket-routing-flow.svg" alt="Flowchart: new tickets are triaged, routed by category to five department queues, worked by Tier 1 and escalated to Tier 2 and Tier 3, with an SLA timer that warns at 75 percent and escalates on breach" width="860" height="760" style="max-width:100%;height:auto"></p>
+<ol type="1">
+<li><strong>Intake.</strong> Staff open a ticket in the portal, by email
+or by phone. Phone calls are logged as tickets while the caller is on
+the line.</li>
+<li><strong>Triage.</strong> The Tier 1 service desk reviews each new
+ticket within 10 minutes and sets the category, impact and urgency. The
+help desk works out the priority.</li>
+<li><strong>Routing.</strong> The category sends the ticket to the right
+department queue (section 3).</li>
+<li><strong>Work.</strong> The queue's Tier 1 team works the ticket and
+keeps the requester updated.</li>
+<li><strong>Escalation.</strong> If Tier 1 can't resolve it, the ticket
+moves to Tier 2, then Tier 3 or a vendor (section 6). The SLA timer
+keeps running across every handoff.</li>
+<li><strong>Close.</strong> The owner resolves the ticket and confirms
+with the requester. It closes on its own after 3 business days with no
+reply.</li>
+</ol>
+<h2 id="3-routing-rules">3. Routing rules</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Examples</th>
+<th>Department queue</th>
+<th>Tier 2 (specialist)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accounts and access</td>
+<td>Password reset, MFA, new account</td>
+<td>IT Service Desk</td>
+<td>Systems administrator</td>
+</tr>
+<tr class="even">
+<td>Devices and network</td>
+<td>Laptop, printer, Wi-Fi, phone</td>
+<td>IT Service Desk</td>
+<td>Network technician</td>
+</tr>
+<tr class="odd">
+<td>Clinical apps</td>
+<td>EHR, e-prescribing, lab interface</td>
+<td>Clinical Applications</td>
+<td>EHR analyst</td>
+</tr>
+<tr class="even">
+<td>Building and equipment</td>
+<td>HVAC, badge readers, keys, furniture</td>
+<td>Facilities</td>
+<td>Facilities technician</td>
+</tr>
+<tr class="odd">
+<td>People and pay</td>
+<td>Payroll question, benefits, HR forms</td>
+<td>HR and Payroll</td>
+<td>Payroll specialist</td>
+</tr>
+<tr class="even">
+<td>Billing systems</td>
+<td>Claims, patient statements, payment portal</td>
+<td>Billing Operations</td>
+<td>Billing systems analyst</td>
+</tr>
+<tr class="odd">
+<td>Security concern</td>
+<td>Phishing email, lost device, suspicious login</td>
+<td>IT Security (skips Tier 1)</td>
+<td>Security engineer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing rules:</strong></p>
+<ul>
+<li><strong>One category per ticket.</strong> If a request covers two
+departments, split it into two linked tickets.</li>
+<li><strong>Wrong queue? Send it back to triage, not to another
+team.</strong> Add a note saying why. A ticket can be rerouted once;
+after that, the Tier 1 lead owns it until it lands.</li>
+<li><strong>Security concerns skip the line.</strong> They go straight
+to IT Security as at least Priority 2, and the IT manager is
+notified.</li>
+</ul>
+<h2 id="4-priority">4. Priority</h2>
+<p>Triage sets two things. The help desk works out the priority from
+them.</p>
+<ul>
+<li><strong>Impact:</strong> how many people are affected. <em>High</em>
+= a whole clinic, or patient care is stopped. <em>Medium</em> = one team
+or department. <em>Low</em> = one person.</li>
+<li><strong>Urgency:</strong> how soon it hurts. <em>High</em> = no
+workaround. <em>Medium</em> = a slow workaround exists. <em>Low</em> =
+it can wait.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Impact / Urgency</th>
+<th>High urgency</th>
+<th>Medium urgency</th>
+<th>Low urgency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>High impact</strong></td>
+<td>P1 Critical</td>
+<td>P2 High</td>
+<td>P3 Normal</td>
+</tr>
+<tr class="even">
+<td><strong>Medium impact</strong></td>
+<td>P2 High</td>
+<td>P3 Normal</td>
+<td>P4 Low</td>
+</tr>
+<tr class="odd">
+<td><strong>Low impact</strong></td>
+<td>P3 Normal</td>
+<td>P4 Low</td>
+<td>P4 Low</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-sla-targets">5. SLA targets</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Priority</th>
+<th>First response</th>
+<th>Update the requester</th>
+<th>Resolve within</th>
+<th>Hours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1 Critical</td>
+<td>15 minutes</td>
+<td>Every 30 minutes</td>
+<td>4 hours</td>
+<td>24/7</td>
+</tr>
+<tr class="even">
+<td>P2 High</td>
+<td>1 hour</td>
+<td>Every 2 hours</td>
+<td>8 business hours</td>
+<td>Business hours</td>
+</tr>
+<tr class="odd">
+<td>P3 Normal</td>
+<td>4 business hours</td>
+<td>Daily</td>
+<td>3 business days</td>
+<td>Business hours</td>
+</tr>
+<tr class="even">
+<td>P4 Low</td>
+<td>1 business day</td>
+<td>When status changes</td>
+<td>10 business days</td>
+<td>Business hours</td>
+</tr>
+</tbody>
+</table>
+<p>Business hours are 7 AM to 6 PM, Monday to Friday. The timer pauses
+only while a ticket is waiting on the requester, never while it's
+waiting on another team.</p>
+<h2 id="6-escalation-rules">6. Escalation rules</h2>
+<h3 id="tiers">Tiers</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Who</th>
+<th>Handles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tier 1</td>
+<td>Service desk and each department's first responders</td>
+<td>Known fixes from the knowledge base, password resets, how-to
+questions, logging and triage</td>
+</tr>
+<tr class="even">
+<td>Tier 2</td>
+<td>Specialists in each department</td>
+<td>Fixes that need admin rights, configuration changes or deeper
+troubleshooting</td>
+</tr>
+<tr class="odd">
+<td>Tier 3</td>
+<td>Senior engineers and outside vendors</td>
+<td>Outages, bugs, vendor cases and infrastructure changes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="moving-up-a-tier-functional-escalation">Moving up a tier
+(functional escalation)</h3>
+<p>Escalate to the next tier when any of these is true:</p>
+<ol type="1">
+<li>The fix isn't in the knowledge base, or it needs access Tier 1
+doesn't have.</li>
+<li>Tier 1 has worked the ticket for <strong>30 minutes on P1 or
+P2</strong>, or <strong>2 hours on P3 or P4</strong>, without
+progress.</li>
+<li>The same person has reported the same problem <strong>3 times in 14
+days</strong>. Link the tickets and escalate the newest one as a
+possible root cause.</li>
+<li>A vendor has to be involved. Tier 3 opens and owns the vendor
+case.</li>
+</ol>
+<p>Every escalation needs a handoff note: what the problem is, what was
+tried, and what happened. The ticket owner keeps updating the requester
+until the new tier confirms it has taken over.</p>
+<h3 id="telling-management-hierarchical-escalation">Telling management
+(hierarchical escalation)</h3>
+<p>The SLA timer escalates on its own:</p>
+<table>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A P1 ticket is created</td>
+<td>Page the on-call technician and notify the IT manager and the
+department lead at once</td>
+</tr>
+<tr class="even">
+<td>75% of the resolve time has passed</td>
+<td>Warn the ticket owner and their team lead</td>
+</tr>
+<tr class="odd">
+<td>The resolve time is missed (breach)</td>
+<td>Notify the department manager, who reassigns the ticket or adds
+help</td>
+</tr>
+<tr class="even">
+<td>A requester complains or asks for a manager</td>
+<td>Assign to the team lead, who replies within 1 business hour</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-two-tickets-start-to-finish">7. Two tickets, start to
+finish</h2>
+<p><strong>Ticket 1: "EHR won't open at the Eastside clinic."</strong>
+All 12 staff on site are affected and patients are waiting. Triage sets
+<em>Clinical apps</em>, high impact and high urgency, so it's
+<strong>P1</strong>. It routes to Clinical Applications, the on-call EHR
+analyst (Tier 2) is paged, and the IT manager is notified. After 30
+minutes the analyst finds a failed interface server and escalates to
+Tier 3, which opens a vendor case. The requester gets updates every 30
+minutes, and service is restored in 2 hours 10 minutes, inside the
+4-hour target.</p>
+<p><strong>Ticket 2: "Patient statements are printing blank."</strong>
+It was sent to the IT Service Desk as a printer problem. Triage sees the
+printer works for everything else and that the statements come from the
+billing system. The ticket is rerouted to Billing Operations, as one
+team affected with a workaround (reprint from the portal):
+<strong>P3</strong>. The billing systems analyst (Tier 2) fixes a
+statement template, and the ticket closes on day 2, inside the 3-day
+target.</p>
+<h2 id="8-building-this-in-your-help-desk">8. Building this in your help
+desk</h2>
+<p>The same rules work in any modern help desk. Feature names
+differ:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Part of the flow</th>
+<th>Zendesk</th>
+<th>Spiceworks Help Desk</th>
+<th>SolarWinds Web Help Desk</th>
+<th>ConnectWise PSA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Department queues</td>
+<td>Groups</td>
+<td>Categories and assignees</td>
+<td>Tech groups</td>
+<td>Service boards</td>
+</tr>
+<tr class="even">
+<td>Routing by category</td>
+<td>Triggers</td>
+<td>Ticket rules</td>
+<td>Request types and auto-assignment</td>
+<td>Service types and workflow rules</td>
+</tr>
+<tr class="odd">
+<td>Priority and SLA timers</td>
+<td>Priority field and SLA policies</td>
+<td>Priority and due dates</td>
+<td>Priority types and service levels</td>
+<td>Priorities and SLAs</td>
+</tr>
+<tr class="even">
+<td>Tier escalation</td>
+<td>Group reassignment</td>
+<td>Reassignment</td>
+<td>Tech group levels (escalate and de-escalate)</td>
+<td>Board and member reassignment</td>
+</tr>
+<tr class="odd">
+<td>Timed alerts and breaches</td>
+<td>Automations</td>
+<td>Ticket rules and alerts</td>
+<td>Action rules</td>
+<td>Workflow rules</td>
+</tr>
+</tbody>
+</table>
+<h2 id="revision-history">Revision history</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Author</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>[Date]</td>
+<td>[Your name]</td>
+<td>First version</td>
+</tr>
+</tbody>
+</table>
+</article></main>
+<footer class="site"><div class="wrap foot"><span>© 2026 Jason Watson · Technical writer and former CIO</span><span>Portfolio samples use fictional companies, people and details.</span></div></footer>
+</body></html>
